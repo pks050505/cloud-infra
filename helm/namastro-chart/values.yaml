@@ -1,0 +1,18 @@
+ingress:
+  enabled: true
+  className: nginx
+  
+  hosts:
+    - host: namastro.in
+      paths:
+        - path: /auth
+          service: auth-service
+          port: 80
+
+        - path: /user
+          service: user-backend
+          port: 80
+
+# namastro.in/auth → auth-service
+
+# namastro.in/user → user-backend
